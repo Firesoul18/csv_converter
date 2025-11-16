@@ -3,11 +3,16 @@ package main
 import (
 	"csvtest/models"
 	"csvtest/repository"
+	"os"
 )
 
 func main() {
 	studentRepo := repository.StudentRepository
+	csvConverter := models.StudentSerializer
 	studentRepo.Print()
+
+	file, _ := os.Open("test.csv")
+	studentRepo.LoadFromFile(file, &csvConverter)
 
 	student := models.Student{
 		Name: "Yogesh",
@@ -32,5 +37,8 @@ func main() {
 		Name: "Arjan Dhillon",
 		Age:  23,
 	})
+
+	file2, _ := os.OpenFile("test.csv", os.O_WRONLY|os.O_TRUNC|os.O_CREATE, 0644)
+	studentRepo.WriteToFile(file2, &csvConverter)
 
 }
